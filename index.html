@@ -16,28 +16,71 @@
 </style>
 <body>
 
-<p><button onclick="myMove()">Click Me</button></p> 
+<p>
+  <button onclick="start()">Start</button>
+  <button onclick="pause()">Pause</button>
+  <button onclick="reset()">Reset</button>
+</p>
 
-<div id ="container">
-  <div id ="animate"></div>
+<p>
+  Color:
+  <input type="color" value="#ff0000" oninput="color(this.value)">
+</p>
+
+<div id="container">
+  <div id="animate"></div>
 </div>
 
 <script>
 let id = null;
-function myMove() {
-  const elem = document.getElementById("animate");   
-  let pos = 0;
-  clearInterval(id);
-  id = setInterval(frame, 5);
+let x = 0;
+let y = 0;
+let vx = 2;
+let vy = 1;
+
+const elem = document.getElementById("animate");
+
+function start() {
+  cancelAnimationFrame(id);
+  id = requestAnimationFrame(frame);
+
   function frame() {
-    if (pos == 350) {
-      clearInterval(id);
-    } else {
-      pos++; 
-      elem.style.top = pos + "px"; 
-      elem.style.left = pos + "px"; 
+    x += vx;
+    y += vy;
+
+    if (x + vx > 350 || x + vx < 0) {
+      vx = -vx;
     }
+
+    if (y + vy > 350 || y + vy < 0) {
+      vy = -vy;
+    }
+
+    elem.style.top = y + "px";
+    elem.style.left = x + "px";
+
+    id = requestAnimationFrame(frame);
   }
+}
+
+function pause() {
+  cancelAnimationFrame(id);
+}
+
+function reset() {
+  cancelAnimationFrame(id);
+
+  x = 0;
+  y = 0;
+  vx = 2;
+  vy = 1;
+
+  elem.style.top = "0px";
+  elem.style.left = "0px";
+}
+
+function color(value) {
+  elem.style.backgroundColor = value;
 }
 </script>
 
