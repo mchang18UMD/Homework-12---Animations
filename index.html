@@ -15,17 +15,19 @@
   background-color: red;
 }
 </style>
+
 <body>
 
 <p>
-  <button onclick="start()">Start</button>
+  <button onclick="myMove()">Start</button>
   <button onclick="pause()">Pause</button>
   <button onclick="reset()">Reset</button>
 </p>
 
 <p>
   Color:
-  <input type="color" value="#ff0000" oninput="elem.style.backgroundColor = this.value">
+  <input type="color" value="#ff0000"
+    oninput="elem.style.backgroundColor = this.value">
 </p>
 
 <div id="container">
@@ -41,7 +43,7 @@ let vy = 1;
 
 const elem = document.getElementById("animate");
 
-function start() {
+function myMove() {
   cancelAnimationFrame(id);
   id = requestAnimationFrame(frame);
 
