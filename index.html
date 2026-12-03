@@ -7,7 +7,6 @@
   position: relative;
   background: yellow;
 }
-
 #animate {
   width: 50px;
   height: 50px;
@@ -15,7 +14,6 @@
   background-color: red;
 }
 </style>
-
 <body>
 
 <p>
@@ -36,31 +34,26 @@
 
 <script>
 let id = null;
-let x = 0;
-let y = 0;
-let vx = 2;
-let vy = 1;
-
 const elem = document.getElementById("animate");
+let pos = 0;
+let direction = 1;
 
 function myMove() {
   cancelAnimationFrame(id);
   id = requestAnimationFrame(frame);
 
   function frame() {
-    x += vx;
-    y += vy;
-
-    if (x + vx > 350 || x + vx < 0) {
-      vx = -vx;
+    if (pos == 350) {
+      direction = -1;
     }
 
-    if (y + vy > 350 || y + vy < 0) {
-      vy = -vy;
+    if (pos == 0) {
+      direction = 1;
     }
 
-    elem.style.top = y + "px";
-    elem.style.left = x + "px";
+    pos += direction;
+    elem.style.top = pos + "px";
+    elem.style.left = pos + "px";
 
     id = requestAnimationFrame(frame);
   }
@@ -71,13 +64,9 @@ function pause() {
 }
 
 function reset() {
-  pause();
-
-  x = 0;
-  y = 0;
-  vx = 2;
-  vy = 1;
-
+  cancelAnimationFrame(id);
+  pos = 0;
+  direction = 1;
   elem.style.top = "0px";
   elem.style.left = "0px";
 }
