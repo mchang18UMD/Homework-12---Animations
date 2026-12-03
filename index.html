@@ -43,15 +43,12 @@ function myMove() {
   id = requestAnimationFrame(frame);
 
   function frame() {
-    if (pos == 350) {
-      direction = -1;
-    }
-
-    if (pos == 0) {
-      direction = 1;
-    }
-
     pos += direction;
+
+    if (pos == 350 || pos == 0) {
+      direction = -direction;
+    }
+
     elem.style.top = pos + "px";
     elem.style.left = pos + "px";
 
